@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --canvas: #f8fafc;
+  --panel: #ffffff;
+  --border: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+}
+
+html.dark {
+  color-scheme: dark;
+  --canvas: #0b0e14;
+  --panel: #11151e;
+  --border: #1e2636;
+  --text-primary: #e2e8f0;
+  --text-muted: #94a3b8;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+}
+
+/* Dark-slate Leaflet popup & control overrides */
+.leaflet-container {
+  background: #020617;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-tile {
+  filter: grayscale(100%) invert(100%) brightness(90%) contrast(90%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.6);
+  border-radius: 0.75rem;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #f8fafc !important;
+}
+
+/* Custom range slider styling */
+input[type='range'] {
+  accent-color: #2dd4bf;
+}
+
+.recharts-cartesian-axis-tick-value,
+.recharts-tooltip-item {
+  font-variant-numeric: tabular-nums;
+}
+
+.observatory-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.observatory-inset {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.observatory-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.observatory-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: var(--canvas);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.observatory-value {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+@media print {
+  :root,
+  html.dark {
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 0;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body,
+  body * {
+    color: #111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  .print-hide,
+  .leaflet-control-container,
+  .recharts-tooltip-wrapper {
+    display: none !important;
+  }
+
+  header {
+    position: static !important;
+    background: #fff !important;
+    border-color: #444 !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .observatory-panel,
+  .observatory-inset {
+    background: #fff !important;
+    border: 1px solid #444 !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+  }
+
+  .observatory-label,
+  .observatory-tag {
+    color: #333 !important;
+  }
+
+  .recharts-cartesian-grid line {
+    stroke: #d1d5db !important;
+  }
+
+  .recharts-cartesian-axis-tick-value,
+  .recharts-legend-item-text {
+    fill: #111 !important;
+    color: #111 !important;
+  }
+
+  .recharts-surface {
+    overflow: visible;
+  }
+
+  .leaflet-container {
+    background: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .leaflet-tile {
+    filter: grayscale(100%) !important;
+  }
+}
